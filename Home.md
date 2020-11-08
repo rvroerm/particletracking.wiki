@@ -32,7 +32,7 @@ You can then add any element defined in the _BL_classes_ file; for instance:
 We have generated a beamline with a succession of a drift, a quadrupole, a new drift and a dipole. There are many more parameters that can be set for the magnets and that were left to their default values. We encourage the user to check the classes in _BL_classes_ to see all the available possibilities.
 
 
-## Beam input from Transport input file
+## Generating a beamline from a Transport input file
 
 We are using a similar beamline definition as in Transport (please see the [Transport manual](https://lss.fnal.gov/archive/nal/fermilab-nal-091.pdf) for a detailed description of the formalism). Codes in Transport are numbers followed by a dot, and sometimes followed by other numbers to specify the action to the code. In the current program, the information up to the dot matters.
 
@@ -84,6 +84,17 @@ The interactions of the proton within the slit are modeled using Highland's form
 
  
 
-# Classes
+## Available elements composing the beamline
 
 Magnets, beam lines, particles and beams are defined within their own classes in the _BL_classes_ file.
+
+
+# Transporting particle beams through a beamline
+
+## Defining the initial beam
+
+## Simulating the beam transport through the beamline
+
+
+
+# Plotting and respresantations
