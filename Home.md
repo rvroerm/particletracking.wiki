@@ -48,7 +48,7 @@ A drift is a section with no magnetic field. It is coded simply by the following
 > 3. length ;
 
 ### Dipole: 4.0
-A dipole is defined by the code 4., followed by the beam properties:
+A dipole is defined by the code 4., with the following properties:
 > 4. length B_field gradient /name/ ;
 
 As a example, we use in our input the following line:
@@ -64,11 +64,16 @@ The vertical aperture of the dipoles can be defined once and for all with a line
 Of course, you can repeat this line in case the aperture changes between successive dipoles.
 
 ### Quadrupole: 5.0
-A quadrupole is defined by the code 5., followed by the beam properties:
+A quadrupole is defined by the code 5., with the following properties:
 > 5. length pole_tip_field aperture /name/ ;
 
 As a example, we use in our input the following line:
 > 5. 0.15 -0.96704 15 /Q1C/ ;
+
+### Solenoid: 19.0
+A solenoid is defined by the code 19., with the following properties:
+> 19. length field /name/ ;
+The aperture of the solenoid can be defined by a code 16. 5. as for a dipole.
 
 ### Scanning magnet: (SM
 Scanning magnets are not directly described in Transport, but can be added to the input file by using a comment line starting with "(SM":
