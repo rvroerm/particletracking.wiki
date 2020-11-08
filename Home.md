@@ -12,8 +12,15 @@ The example used here is a gantry beamline for protons emitted in a laser-plasma
 ## Beam input from Transport file
 We are using a similar beamline definition as in Transport (please see the [Transport manual](https://lss.fnal.gov/archive/nal/fermilab-nal-091.pdf) for a detailed description of the formalism). To summarize, we use the following codes
 
-### Initial beam: 1.0
+### Dipole: 4.0
+A dipole is defined by the code 4., followed by the beam properties:
+> 4. length B_field gradient /name/ ;
+As a example, we use in our input the following line:
+4. 1.66 1.8 0.5 /B1/ ;
 
+### Dipole pole face: 2.0
+By default, dipoles are considered to be sector magnets (pole face orthogonal to the beam). Specifying another angle is possible by using the code 2.0 before and/or after the dipole 4.0
+> 2.0 pole_face_angle ;
 
 # Classes
 
