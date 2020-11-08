@@ -29,6 +29,8 @@ You can then add any element defined in the _BL_classes_ file; for instance:
 
 > my_beamline.add_element(dipole_1)
 
+We have generated a beamline with a succession of a drift, a quadrupole, a new drift and a dipole. There are many more parameters that can be set for the magnets and that were left to their default values. We encourage the user to check the classes in _BL_classes_ to see all the available possibilities.
+
 
 ## Beam input from Transport input file
 
@@ -52,11 +54,11 @@ A dipole is defined by the code 4., followed by the beam properties:
 As a example, we use in our input the following line:
 > 4. 1.66 1.8 0.5 /B1/ ;
 
-### Dipole pole face: 2.0
+### Pole face of a dipole: 2.0
 By default, dipoles are considered to be sector magnets (pole face orthogonal to the beam). Specifying another angle is possible by using the code 2.0 before and/or after the dipole 4.0
 > 2.0 pole_face_angle ;
 
-### Vertical aperture of dipoles: 16. 5.
+### Vertical aperture of a dipole: 16. 5.
 The vertical aperture of the dipoles can be defined once and for all with a line appearing before the first dipole:
 > 16. 5. vertical_aperture ;
 Of course, you can repeat this line in case the aperture changes between successive dipoles.
