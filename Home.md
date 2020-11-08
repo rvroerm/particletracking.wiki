@@ -2,8 +2,9 @@
 
 This code has been written to complement the capabilities from [Transport](http://aea.web.psi.ch/Urs_Rohrer/MyFtp/) or [Mad](http://mad.web.cern.ch/mad/) and offer a simpler, more user friendly, solution for users interested in the transport of low-energy, low-intensity beams. More specifically, the code neglects effects of synchrotron radiation and space charge effects. This is applicable for the study of proton therapy  and some spectroscopy experiments, among others.
 
-The example used here is a gantry beamline for protons emitted in a laser-plasma mechanism.
-
+The example used here is a gantry beamline for protons emitted in a laser-plasma mechanism. The code will generate a visualization of the gantry and the traces of the particles that are transmitted through the beamline elements as illustrated below.
+![Gantry 2D](https://github.com/rvroerm/particletracking/blob/master/images/Beamline_2D.png)
+![Particle traces](https://github.com/rvroerm/particletracking/blob/master/images/Beamline.png)
 
 # Definition of a beamline
 
