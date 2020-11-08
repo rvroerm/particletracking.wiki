@@ -10,7 +10,8 @@ The example used here is a gantry beamline for protons emitted in a laser-plasma
 ## Manual definition of a Beamline
 
 ## Beam input from Transport file
-We are using a similar beamline definition as in Transport (please see the [Transport manual](https://lss.fnal.gov/archive/nal/fermilab-nal-091.pdf) for a detailed description of the formalism). To summarize, we use the following codes
+We are using a similar beamline definition as in Transport (please see the [Transport manual](https://lss.fnal.gov/archive/nal/fermilab-nal-091.pdf) for a detailed description of the formalism). Codes in Transport are numbers followed by a dot, and sometimes followed by other numbers to specify the action to the code. In the current program, the information up to the dot matters.
+To summarize, we use the following codes
 
 ### Drift: 3.0
 A drift is a section with no magnetic field. It is coded simply by the following line:
