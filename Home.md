@@ -13,6 +13,7 @@ For small tests or short beamlines, you can define a beamline manually by specif
 Therefore, you first need to create a _Beamline_ object:
 > my_beamline = Beamline()
 This creates an empty beamline starting at the _z=0_ coordinate.
+
 You can then add any element defined in the _BL_classes_ file; for instance:
 > drift = BL_Element(length=0.2)
 > quad1 = Quadrupole(length=0.1, B=0.5, a=0.05, name='Q1')
