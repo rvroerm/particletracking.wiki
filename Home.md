@@ -16,12 +16,17 @@ This creates an empty beamline starting at the _z=0_ coordinate.
 
 You can then add any element defined in the _BL_classes_ file; for instance:
 > drift = BL_Element(length=0.2)
+
 > quad1 = Quadrupole(length=0.1, B=0.5, a=0.05, name='Q1')
+
 > dipole_1 = Dipole(length=0.5, B=1, aperture_Y=0.1, name='B1')
->
+
 > my_beamline.add_element(drift)
+
 > my_beamline.add_element(quad1)
+
 > my_beamline.add_element(drift)
+
 > my_beamline.add_element(dipole_1)
 
 
