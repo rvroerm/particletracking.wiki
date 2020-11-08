@@ -15,8 +15,9 @@ We are using a similar beamline definition as in Transport (please see the [Tran
 ### Dipole: 4.0
 A dipole is defined by the code 4., followed by the beam properties:
 > 4. length B_field gradient /name/ ;
+
 As a example, we use in our input the following line:
-4. 1.66 1.8 0.5 /B1/ ;
+> 4. 1.66 1.8 0.5 /B1/ ;
 
 ### Dipole pole face: 2.0
 By default, dipoles are considered to be sector magnets (pole face orthogonal to the beam). Specifying another angle is possible by using the code 2.0 before and/or after the dipole 4.0
