@@ -1,5 +1,6 @@
 # Explanations about the code
 
+
 This code has been written to complement the capabilities from [Transport](http://aea.web.psi.ch/Urs_Rohrer/MyFtp/) or [Mad](http://mad.web.cern.ch/mad/) and offer a simpler, more user friendly, solution for users interested in the transport of low-energy, low-intensity beams. More specifically, the code neglects effects of synchrotron radiation and space charge effects. This is applicable for the study of proton therapy  and some spectroscopy experiments, among others.
 
 The example used here is a gantry beamline for protons emitted in a laser-plasma mechanism. The code will generate a visualization of the gantry and the traces of the particles that are transmitted through the beamline elements as illustrated below.
@@ -12,23 +13,21 @@ The example used here is a gantry beamline for protons emitted in a laser-plasma
 
 For small tests or short beamlines, you can define a beamline manually by specifying each element one by one.
 Therefore, you first need to create a _Beamline_ object:
-> my_beamline = Beamline()
+```
+my_beamline = Beamline()
+```
 This creates an empty beamline starting at the _z=0_ coordinate.
 
 You can then add any element defined in the _BL_classes_ file; for instance:
-> drift = BL_Element(length=0.2)
-
-> quad1 = Quadrupole(length=0.1, B=0.5, a=0.05, name='Q1')
-
-> dipole_1 = Dipole(length=0.5, B=1, aperture_Y=0.1, name='B1')
-
-> my_beamline.add_element(drift)
-
-> my_beamline.add_element(quad1)
-
-> my_beamline.add_element(drift)
-
-> my_beamline.add_element(dipole_1)
+```
+drift = BL_Element(length=0.2)
+quad1 = Quadrupole(length=0.1, B=0.5, a=0.05, name='Q1')
+dipole_1 = Dipole(length=0.5, B=1, aperture_Y=0.1, name='B1')
+my_beamline.add_element(drift)
+my_beamline.add_element(quad1)
+my_beamline.add_element(drift)
+my_beamline.add_element(dipole_1)
+```
 
 We have generated a beamline with a succession of a drift, a quadrupole, a new drift and a dipole. There are many more parameters that can be set for the magnets and that were left to their default values. We encourage the user to check the classes in _BL_classes_ to see all the available possibilities.
 
@@ -38,8 +37,10 @@ We have generated a beamline with a succession of a drift, a quadrupole, a new d
 We are using a similar beamline definition as in Transport (please see the [Transport manual](https://lss.fnal.gov/archive/nal/fermilab-nal-091.pdf) for a detailed description of the formalism). Codes in Transport are numbers followed by a dot, and sometimes followed by other numbers to specify the action to the code. In the current program, the information up to the dot matters.
 
 The interpretation of the Transport input file is coded in the function _create_BL_from_Transport_ and a beamline can by simply created by the following line:
-> my_beamline = create_BL_from_Transport(input_file)
-where the input_file corresponds to a Transport input file (typically the "C:/TRANS/for001.dat" file, but you can locate it at any place).
+```
+my_beamline = create_BL_from_Transport(input_file)
+```
+where the _input_file_ corresponds to a Transport input file (typically the "C:/TRANS/for001.dat" file, but you can locate it at any place).
 The function also offers some optional capabilities. The main one is to scale all the magnetic fields in the beamline in order to study the particle transport at different energies.
 
 To summarize, we describe below the main codes for the elements in the magnetic beamline.
@@ -61,7 +62,9 @@ By default, dipoles are considered to be sector magnets (pole face orthogonal to
 
 ### Vertical aperture of a dipole: 16. 5.
 The vertical aperture of the dipoles can be defined once and for all with a line appearing before the first dipole:
-> 16. 5. vertical_aperture ;
+
+> 16.5  vertical_aperture ;
+
 Of course, you can repeat this line in case the aperture changes between successive dipoles.
 
 ### Quadrupole: 5.0
@@ -99,8 +102,46 @@ Magnets, beam lines, particles and beams are defined within their own classes in
 
 ## Defining the initial beam
 
+A beam is a ensemble of particles. Both entities are defined in the related classes. To characterize the initial beam properties, you have to specify the number of particles and their probability distributions in size, divergence and energy. For example:
+
+```
+my_beam = Beam ( nb_part=1000, refE = 150, DeltaE=5, E_dist='uniform2', 
+                 DeltaX = 10**-5, DeltaY = 10**-5, size_dist='normal', 
+                 DeltaDivX = 0.05, DeltaDivY = 0.05, div_dist='uniform' )
+```
+
+The default particle type is protons. There are 4 types of distributions defined in the _Beam_ class:
+* _cst_: constant value
+* _uniform_: random uniform distribution
+* _uniform2_: non-random uniform distribution 
+* _normal_: random normal distribution
+
+Other parameters are available in the class. For instance, one can simulate an offset in the beam position versus the central axis of the magnets.
+
 ## Simulating the beam transport through the beamline
 
+For each particle in the beam and element in the beamline corresponds a transfer function that describes the transmission of the particle through the element. This can simply be coded by:
+
+```
+my_particle.particle_through_BL(my_beamline)
+```
+
+Or, for a whole beam, by a loop function
+
+```
+for particle in my_beam.particle_list :
+        particle.particle_through_BL(my_beamline)
+```
 
 
-# Plotting and respresantations
+# Plotting and representations
+
+Once you have defined your initial beam and the beamline, you can plot the trajectories of all particles using the following function
+```
+[fig, ax_X, ax_Y] = plot_beam_through_BL(my_beam = my_beam, my_beamline = my_beamline)
+```
+Particle trajectories are stopped if they hit the edges of one element in the beamline
+
+The _plot_functions.py_ files contains several other functions that represent the beamline geometry, beam distributions at several points in the beamline, and so on.
+
+It is easy to add more representations by extracting the relevant beam statistics at the given point based on the functions in the _Beam_ class.
